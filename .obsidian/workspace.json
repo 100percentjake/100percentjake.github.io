@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "posts/ke100.md",
+                "file": "posts/bmwbike.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "ke100"
+              "title": "bmwbike"
             }
           }
         ]
@@ -190,25 +190,26 @@
   },
   "active": "7ac34b2bcff22d32",
   "lastOpenFiles": [
-    "img/ke100/kawi2.webp",
-    "Pasted image 20260811142833.png",
-    "img/ke100/kawi1.webp",
-    "posts/m2.md",
-    "posts/ke100.md",
-    "img/ke100/kawi4.webp",
-    "img/ke100/kawi3.webp",
-    "img/ke100",
-    "posts/jaguar.md",
     "posts/post1.md",
+    "posts/bmwbike.md",
+    "img/bmwbike/IMG_4451.jpeg",
+    "img/bmwbike/IMG_4452.jpeg",
+    "img/bmwbike/IMG_4453.jpeg",
+    "img/bmwbike/IMG_4454.jpeg",
+    "img/bmwbike/IMG_4470.jpeg",
+    "img/bmwbike/IMG_4471.jpeg",
+    "img/bmwbike/IMG_4472.jpeg",
+    "img/bmwbike/IMG_4473.jpeg",
+    "img/bmwbike/IMG_4499.JPG",
+    "img/bmwbike/IMG_4565.jpeg",
+    "img/bmwbike",
+    "posts/jaguar.md",
+    "posts/ke100.md",
+    "posts/m2.md",
+    "img/ke100",
     "posts/junk-drawer.md",
     "posts/posts.json",
     "posts",
-    "logo.png",
-    "img/m2_woods.jpg",
-    "img/m2_miles.jpg",
-    "img/m2_magazine.jpg",
-    "img/m2_int.jpg",
-    "img/m2_dragon.jpg",
     "img/jaguar",
     "img",
     "files/femtocms.zip",
