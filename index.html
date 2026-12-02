@@ -161,10 +161,12 @@ button,
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
 
-article h2 {
+article > h2 {
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1;
   letter-spacing: -0.02em;
+  color: var(--accent);
+  text-align: center;
 }
 
 article > p,
@@ -249,13 +251,13 @@ footer small {
 }
 .read-more:hover { text-decoration: underline; }
 
-article h2 a {
+article > h2 a {
   text-decoration: none;
-  color: var(--accent);
+  color: inherit;
   transition: color 0.3s;
 }
 
-article h2 a:hover {
+article > h2 a:hover {
   color: var(--accent-hover);
   text-decoration: underline;
 }
