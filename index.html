@@ -26,9 +26,9 @@
   --text: #1d2a33;
   --muted: #65717a;
   --card: #fffdf9;
-  --accent: #a94700;
-  --accent-hover: #7d3500;
-  --on-accent: #fff;
+  --accent: #f68b1e;
+  --accent-hover: #f68b1e;
+  --on-accent: #17232b;
   --header-bg: #142b3a;
   --border: #d8d2c7;
   --soft-accent: #fff0df;
@@ -42,8 +42,8 @@
   --text: #e8edf0;
   --muted: #a7b2b9;
   --card: #14232d;
-  --accent: #ffad55;
-  --accent-hover: #ffc581;
+  --accent: #f68b1e;
+  --accent-hover: #f68b1e;
   --on-accent: #17232b;
   --header-bg: #071016;
   --border: #2d414e;
@@ -104,6 +104,8 @@ header img {
   outline-offset: 4px;
 }
 
+.menu-toggle { display: none; }
+
 .header-img-fallback {
   font-size: 1.4rem;
   font-weight: bold;
@@ -159,10 +161,12 @@ button,
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
 
-article h2 {
+article > h2 {
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1;
   letter-spacing: -0.02em;
+  color: var(--accent);
+  text-align: center;
 }
 
 article > p,
@@ -186,6 +190,27 @@ footer small {
   margin: 1.5rem 0;
   padding: 0.25rem 1rem;
   color: var(--muted);
+}
+
+.testimonials-page .post-content blockquote {
+  background: var(--soft-accent);
+  border-radius: 0 12px 12px 0;
+  padding: 1.25rem 1.5rem;
+  color: var(--text);
+  box-shadow: 0 4px 16px var(--shadow);
+}
+
+.testimonials-page .post-content blockquote p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.testimonials-page .post-content blockquote p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-style: normal;
+  font-weight: 600;
 }
 
 .post-content code {
@@ -226,13 +251,13 @@ footer small {
 }
 .read-more:hover { text-decoration: underline; }
 
-article h2 a {
+article > h2 a {
   text-decoration: none;
-  color: var(--accent);
+  color: inherit;
   transition: color 0.3s;
 }
 
-article h2 a:hover {
+article > h2 a:hover {
   color: var(--accent-hover);
   text-decoration: underline;
 }
@@ -271,38 +296,47 @@ article h2 a:hover {
   transition: background 0.3s;
 }
 
-#sidebar {
+.sidebar-list {
   list-style: none;
   padding: 0;
   margin: 0;
-  flex-grow: 1;
 }
 
-/* sidebar items rendered as buttons for a11y */
-#sidebar li {
+.sidebar-list li {
   padding: 0;
   border-bottom: 1px solid var(--border);
 }
 
-#sidebar li button {
+.sidebar-item {
+  display: block;
   background: none;
   border: none;
   color: var(--text);
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.65;
   cursor: pointer;
   padding: 0.3rem 0;
   font-size: 1.1rem;
   text-align: left;
   width: 100%;
+  text-decoration: none;
   transition: color 0.3s;
 }
 
-#sidebar li button:hover,
-#sidebar li button:focus {
+.sidebar-item:hover {
   color: var(--accent);
-  outline: none;
+  background: none;
 }
 
-#sidebar li.active button {
+.sidebar-item:focus-visible {
+  color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sidebar-item[aria-current="page"] {
   font-weight: bold;
   color: var(--accent);
 }
@@ -353,12 +387,32 @@ footer small {
 
 /* Responsive */
 @media(max-width:900px){
+  header { padding: 0.75rem 1rem; }
+  header img { width: clamp(8rem, 40vw, 12rem); }
   .container{
     grid-template-columns: 1fr;
   }
+  .header-content { justify-content: space-between; }
+  .menu-toggle { display: grid; place-items: center; padding: 0.5rem; background: transparent; color: var(--brand); border: 0; }
+  .menu-toggle svg { display: block; width: 2rem; height: 2rem; }
+  .menu-toggle:not(:disabled):hover { background: transparent; color: var(--brand); opacity: 0.75; }
+  .menu-toggle:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   #sidebarContainer{
-    max-height: none;
-    border:1px solid var(--border);
+    position: fixed;
+    z-index: 20;
+    top: 5.5rem;
+    right: 0.5rem;
+    width: min(20rem, calc(100vw - 1rem));
+    max-height: calc(100dvh - 6rem);
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(110%);
+    transition: transform 0.2s, visibility 0.2s;
+  }
+  #sidebarContainer.is-open {
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
   }
 }
 
@@ -375,6 +429,7 @@ footer small {
       <img src="logo.png" alt="100percentblog" onerror="this.style.display='none';document.querySelector('.header-img-fallback').style.display='block';">
     </a>
     <span class="header-img-fallback" style="display:none">100percentblog</span>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-controls="sidebarContainer" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 8h24M4 16h24M4 24h24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 
@@ -383,8 +438,10 @@ footer small {
 
   <aside id="sidebarContainer">
     <button class="toggle-theme" id="themeToggle" aria-label="Toggle theme">🌓 Toggle Theme</button>
+    <h3>Pages</h3>
+    <nav aria-label="Pages"><ul class="sidebar-list" id="siteNav"></ul></nav>
     <h3>Recent Posts</h3>
-    <ul id="sidebar"></ul>
+    <ul class="sidebar-list" id="sidebar"></ul>
   </aside>
 </div>
 
@@ -401,7 +458,7 @@ footer small {
 <script>
 
 const POSTS_PER_PAGE = 2;
-let posts=[], currentPage=1, showingSingle=false;
+let posts=[], pages=[], currentPage=1, showingSingle=false;
 
 /* ── Helpers ── */
 
@@ -436,18 +493,81 @@ async function loadManifest(){
       .filter(r=>r.status==="fulfilled")
       .map(r=>r.value);
     posts.sort((a,b)=>new Date(b.date)-new Date(a.date));
+    await loadPages();
     renderSidebar();
-    const hash=window.location.hash;
-    if(hash.startsWith("#post=")){
-      const slug = decodeURIComponent(hash.split("=")[1]);
-      showSinglePost(slug,false);
-    }else renderPage(true);
+    routeFromHash();
   } catch(err) {
     document.getElementById("blog").innerHTML=
       '<article><h2>Could not load posts</h2><p>'+escapeHtml(err.message)+'</p></article>';
     console.error(err);
   }
 }
+
+async function loadPages(){
+  try {
+    const response=await fetch("pages/pages.json");
+    if(!response.ok) throw new Error("Failed to load pages.json ("+response.status+")");
+    const manifest=await response.json();
+    const results=await Promise.allSettled(manifest.pages.map(async file=>{
+      if(!/^[\w-]+\.md$/.test(file)) throw new Error("Invalid page filename: "+file);
+      const res=await fetch("pages/"+file);
+      if(!res.ok) throw new Error("Failed to load "+file+" ("+res.status+")");
+      const page=parsePost(await res.text());
+      page.slug=file.slice(0,-3);
+      return page;
+    }));
+    pages=results.filter(r=>r.status==="fulfilled").map(r=>r.value);
+    results.filter(r=>r.status==="rejected").forEach(r=>console.error(r.reason));
+    document.getElementById("siteNav").innerHTML=pages.map(p=>
+      `<li><a class="sidebar-item" href="#page=${encodeURIComponent(p.slug)}">${escapeHtml(p.title)}</a></li>`).join("")+
+      '<li><a class="sidebar-item" href="https://youtube.com/100percentjake">YouTube</a></li>';
+  }catch(err){ console.error(err); }
+}
+
+function routeFromHash(){
+  const hash=window.location.hash;
+  const match=hash.match(/^#(post|page)=(.*)$/);
+  if(match){
+    let slug;
+    try { slug=decodeURIComponent(match[2]); } catch { return renderPage(true); }
+    if(match[1]==="page") return showStaticPage(slug,false);
+    return showSinglePost(slug,false);
+  }
+  renderPage(true);
+}
+
+function setActivePage(slug){
+  document.querySelectorAll("#siteNav a").forEach(link=>{
+    if(link.getAttribute("href")==="#page="+encodeURIComponent(slug)) link.setAttribute("aria-current","page");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+const menuToggle=document.getElementById("menuToggle");
+const sidebarContainer=document.getElementById("sidebarContainer");
+function setMenuOpen(open){
+  sidebarContainer.classList.toggle("is-open",open);
+  menuToggle.setAttribute("aria-expanded",String(open));
+  menuToggle.setAttribute("aria-label",open?"Close menu":"Open menu");
+}
+menuToggle.addEventListener("click",()=>{
+  const open=menuToggle.getAttribute("aria-expanded")!=="true";
+  setMenuOpen(open);
+  if(open) document.getElementById("themeToggle").focus();
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&menuToggle.getAttribute("aria-expanded")==="true"){
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
+document.addEventListener("click",event=>{
+  if(menuToggle.getAttribute("aria-expanded")==="true" &&
+     !sidebarContainer.contains(event.target) && !menuToggle.contains(event.target)) setMenuOpen(false);
+});
+window.matchMedia("(min-width: 901px)").addEventListener("change",event=>{
+  if(event.matches) setMenuOpen(false);
+});
 
 /* parsePost: unchanged */
 function parsePost(text){
@@ -534,15 +654,16 @@ function renderSidebar(activeSlug=null){
   const sidebar=document.getElementById("sidebar");
   sidebar.innerHTML=posts.map(p=>{
     const safe=escapeHtml(p.title);
-    const active=p.slug===activeSlug?'active':'';
-    return `<li class="${active}"><button data-slug="${escapeHtml(p.slug)}">${safe}</button></li>`;
+    const safeSlug=escapeHtml(p.slug);
+    const active=p.slug===activeSlug?' aria-current="page"':'';
+    return `<li><a class="sidebar-item" href="#post=${safeSlug}" data-slug="${safeSlug}"${active}>${safe}</a></li>`;
   }).join('');
 }
 
 /* Event delegation for sidebar clicks — no inline onclick */
 document.getElementById("sidebar").addEventListener("click",e=>{
-  const btn=e.target.closest("button[data-slug]");
-  if(btn) showSinglePost(btn.dataset.slug);
+  const link=e.target.closest("a[data-slug]");
+  if(link){ e.preventDefault(); showSinglePost(link.dataset.slug); }
 });
 
 function fadeOutIn(callback){
@@ -575,7 +696,9 @@ function renderPage(fromHash=false){
     document.getElementById("prevBtn").disabled=currentPage===1;
     document.getElementById("nextBtn").disabled=end>=posts.length;
     showingSingle=false;
+    setMenuOpen(false);
     renderSidebar();
+    setActivePage(null);
     if(!fromHash) history.pushState(null,"","#");
     document.title="100percentblog";
   });
@@ -605,13 +728,40 @@ function showSinglePost(slug,push=true){
     <button data-action="back">← Back to all posts</button>`;
     enhanceCallouts(blog.querySelector(".post-content"));
     showingSingle=true;
+    setMenuOpen(false);
     document.getElementById("prevBtn").disabled=true;
     document.getElementById("nextBtn").disabled=true;
     if(push) history.pushState(null,"","#post="+encodeURIComponent(slug));
     renderSidebar(slug);
+    setActivePage(null);
     document.title=post.title+" | 100percentblog";
   });
 }
+
+function showStaticPage(slug,push=true){
+  const page=pages.find(p=>p.slug===slug);
+  if(!page) return renderPage(true);
+  fadeOutIn(()=>{
+    const blog=document.getElementById("blog");
+    const pageClass=page.slug==="what-people-are-saying"?"testimonials-page":"";
+    blog.innerHTML=`<article class="${pageClass}"><h2>${escapeHtml(page.title)}</h2>
+      <div class="post-content">${formatContent(page.content)}</div></article>`;
+    enhanceCallouts(blog.querySelector(".post-content"));
+    showingSingle=true;
+    setMenuOpen(false);
+    document.getElementById("prevBtn").disabled=true;
+    document.getElementById("nextBtn").disabled=true;
+    if(push) history.pushState(null,"","#page="+encodeURIComponent(slug));
+    renderSidebar();
+    setActivePage(slug);
+    document.title=page.title+" | 100percentblog";
+  });
+}
+
+document.getElementById("siteNav").addEventListener("click",event=>{
+  const link=event.target.closest("a[href^='#page=']");
+  if(link){ event.preventDefault(); showStaticPage(decodeURIComponent(link.hash.slice(6))); }
+});
 
 /* ── Controls ── */
 
@@ -637,14 +787,7 @@ themeToggle.addEventListener("click",()=>{
 /* Theme already applied in <head> before paint — no re-apply needed here */
 
 window.addEventListener("popstate",()=>{
-  const hash=window.location.hash;
-  if(hash.startsWith("#post=")){
-    const slug=decodeURIComponent(hash.split("=")[1]);
-    showSinglePost(slug,false);
-  } else {
-    showingSingle=false;
-    renderPage(true);
-  }
+  routeFromHash();
 });
 
 loadManifest();
