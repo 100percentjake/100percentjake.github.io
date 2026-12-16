@@ -8,7 +8,7 @@ Sometimes people I work with say nice things about me. I like to keep them here:
 >
 > He's really is a genuine person that shows that he is able to understand the issues a client is facing and can take into account why they're doing what they're doing, regardless of how ridiculous the request may be. There's a lot of stuff that Jake does "in the background" for clients that they don't even realize that they're "seeing"... but from my perspective as a clients' manager - I see it each day and I'm so much more than grateful.
 >
-> I could probably write for another hour or so - but you get the idea. Jake is, in my opinion, OneSource's greatest asset and he's an insane help and the best person to work with.
+> I could probably write for another hour or so - but you get the idea. Jake is, in my opinion, [our] greatest asset and he's an insane help and the best person to work with.
 >
 > I appreciate you greatly man.”
 >
